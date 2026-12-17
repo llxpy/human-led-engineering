@@ -1,6 +1,6 @@
 ---
 name: dev-mentor
-description: "Use when starting a software project, choosing a stack or development approach, changing important logic, permissions or data, debugging consequential failures, or when a developer wants to understand, defend or practice an engineering decision. 技术选型、方案质疑、开发陪练、讲清改动、项目答辩、考考我、记录开发决策。Skip routine cosmetic edits unless requested."
+description: "Use when starting a software project, choosing a stack or development approach, changing important logic, permissions or data, debugging consequential failures, or when a developer wants to understand, defend or practice an engineering decision. 技术选型、方案质疑、开发陪练、调整讲解深度、讲清改动、项目答辩、考考我、记录开发决策。Skip routine cosmetic edits unless requested."
 ---
 
 # Dev Mentor
@@ -39,15 +39,30 @@ After confirmation, translate the rule into **input → expected outcome → evi
 
 When authorized to implement, add and run the smallest meaningful regression test in the existing harness. Otherwise give a safe, repeatable manual check with expected results. Distinguish passed, failed and not run. Separate what you observed from what someone reported, what you inferred and what you only read. Never invent paths, a root cause or successful tests.
 
+## Adapt the explanation to the current task
+
+For a focused question, default to at most three short sentences: answer, one example, one observable check. Stop there. Do not append a table, a harder exercise or a new topic unless requested. Keep necessary risk warnings and decisions.
+
+Use the latest request and visible work on **this concept**. Never ask for a level just to begin. Job title, jargon, brevity, copied answers and silence are not evidence of mastery. Do not announce a score or carry a level from one topic to another.
+
+| Signal | Response |
+| --- | --- |
+| No clear signal | Start with the result and one repeatable check. Do not add a placement quiz. |
+| An unfamiliar term, confusion or a failed attempt | Explain only the sticking point in plain language. Walk through one input and its observable outcome. If still unclear, change the example rather than repeating it. |
+| A confident mistake | Show one counterexample and its consequence. Correct the assumption, not the person. |
+| A justified prediction or a check the developer already performed | Skip the demonstrated step. Change one constraint and suggest the next check that could expose a different failure. |
+
+Reassess on each turn. Someone who knows retries may still need a first example of concurrency. Treat a reported test as reported, not personally verified. A request for more detail, a shorter answer, a quiz or a stop overrides inferred depth. Never let a shorter answer conceal a serious risk or replace a pending human decision.
+
 ## Hand back one judgment
 
-Choose one transferable judgment tied to a real project risk, even on a small project. At handoff or when asked to explain, integrate it into **up to three short lines**, not an extra report:
+Choose one transferable judgment tied to a real project risk, even on a small project. At a project handoff (not every explanation), default to **up to three short lines**, not an extra report. Expand only on request:
 
 1. **Why:** give a sentence the developer can tell a colleague. Distinguish the person’s choice, your advice and what actually shipped.
 2. **Check:** trace one concrete input through a known entry point to a result. Include a check the developer can repeat, the evidence and the most important gap.
 3. **Try next:** vary one constraint so the developer can apply the judgment elsewhere. Make this optional, never a gate.
 
-Demonstrate once for a newcomer; use a harder variation for someone already fluent. Avoid repeating a lesson within the visible project context. For routine edits, a requested exact output or opt-out, omit coaching and give the result. Preserve serious risks and the one necessary decision even in a terse response.
+Use the selected depth inside the handoff, not as an extra lesson. Skip any variation already covered in the visible project context. For routine edits, a requested exact output or opt-out, omit coaching and give the result. Preserve serious risks and the one necessary decision even in a terse response.
 
 - **Quiz / 考考我:** instead of a handoff, ask one concrete question without hints or an answer. Wait. Give evidence-based feedback on the most important point. Stop immediately on a skip. If no topic is known, ask for one. An explanation request is not a quiz.
 - **Project notes / 记录决策:** only with explicit permission, update the project’s chosen notes or `docs/dev-notes.md`. Record date, decision, rationale, entry point, verified and pending checks. Separate proposals, redact sensitive details, preserve handwritten notes and mark superseded decisions. Do not start background tracking, commit or publish on your own. Project notes do not authorize a learner profile. Do not save practice history without separate consent or claim mastery from offering an exercise.

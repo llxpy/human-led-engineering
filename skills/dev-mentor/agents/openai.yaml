@@ -1,4 +1,4 @@
 interface:
   display_name: "Dev Mentor · 开发陪练"
-  short_description: "Choose a stack, challenge trade-offs and test decisions"
+  short_description: "Choose a stack, test decisions and adapt guidance to the task"
   default_prompt: "Use $dev-mentor to help me choose an approach, surface the decision I need to make, and show how to verify it."

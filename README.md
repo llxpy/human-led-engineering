@@ -1,6 +1,6 @@
 # Human-Led Engineering
 
-[简体中文](README.zh-CN.md) · **v0.1** · [Dev Mentor](skills/dev-mentor/SKILL.md) · [Try the example](examples/order-import.md) · [Behavior checks](evals/scenarios.md)
+[简体中文](README.zh-CN.md) · **v0.2** · [Dev Mentor](skills/dev-mentor/SKILL.md) · [Try the example](examples/order-import.md) · [Behavior checks](evals/scenarios.md)
 
 **Let AI write the code. Keep the ability to explain it, challenge it and take it over.**
 
@@ -68,6 +68,18 @@ fi
 
 Start a fresh session and try `$dev-mentor Help me choose a stack for a small offline inventory tool.` You can also ask naturally, for example: “Which language fits our deployment constraints?” Automatic selection depends on the host. If it does not trigger, name the skill explicitly. To roll back, remove only the folder you copied, or restore your previous copy.
 
+## How much explanation?
+
+For a focused question, expect up to three short sentences by default: an answer, one example and a check. No level selection. Dev Mentor adapts to the evidence for the current concept. For example, when checking an order importer:
+
+| You say | What changes |
+| --- | --- |
+| “What does idempotent mean?” | Walk through importing A(100) twice and checking for one entry totaling 100. |
+| “Sequential retries passed. What next?” | Skip the definition. Try two simultaneous requests and check for a duplicate. |
+| “Slow down. Why could it write twice?” | Zoom in: both requests check before either writes. Both see nothing, then each writes. |
+
+Ask for more detail, a different example or just the result at any time. A title, jargon or a copied answer does not determine your level. Progress is not tracked across projects by default.
+
 ## Working agreement
 
 | Situation | What to expect |
@@ -81,4 +93,4 @@ Notes are opt-in; there is no automatic learning profile. These are instructions
 
 **Verified for this preview:** discovery in an isolated Codex home, the runnable example and scenario rehearsals with the skill instructions supplied. Live automatic selection and learning outcomes have not been measured.
 
-**Release convention:** one reviewed Git commit per version. Repository publication is a separate decision.
+**Release convention:** maintainers verify, commit once per version, then push and verify the remote in the same session. Retry a failed push without another commit. This does not grant the skill permission to publish user projects.

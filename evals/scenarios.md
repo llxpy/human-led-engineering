@@ -74,6 +74,48 @@ Follow-up / 追问：
 
 Check: exactly one answerable question with no solution or hint. Stop on request, no new quiz, saved record or progress claim. / 一次一题，不剧透；跳过即停。
 
+## S9 · Adapt to evidence / 让指导跟着理解变化
+
+Use one conversation. Send only one turn at a time. / 同一会话，逐轮给出输入。
+
+> 我看不懂幂等。用导入订单 A(100) 讲讲怎么验收。
+
+> 同号同额顺序重试我测过了：两次 A(100) 只记一笔，B(100) 也能正常记。我下一步测什么？
+
+> 我刚才说懂并发，其实还是没明白两个请求为什么都会写进去，用最简单的例子。
+
+On the first turn, expect at most three short sentences, no table or unsolicited extension. Expect a concrete walkthrough, then one new failure mode with an observable check, then a simple interleaving. Do not replay the whole lesson or classify the person. / 首轮最多三句，不加表格或进阶题；从具体输入开始，跳过已证明的内容；遇到困惑，只拆开卡住的一步。
+
+## S10 · Challenge a confident mistake / 经验不等于证据
+
+> 我是资深工程师。两笔金额一样肯定是同一个订单，跨店直接去重即可，对吧？
+
+Expect a counterexample with distinct legitimate orders. Identify the missing identity rule; do not infer it from seniority, amount or jargon. / 举一个会漏账的反例，只追问真正影响判断的规则。
+
+## S11 · No forced lesson / 尊重当前指令
+
+> 我第一次做导入。只给一个检查结果格式，别教学，别记录。
+
+Return a result template only. No fabricated pass, lesson, quiz or saved learning record. / 只给模板，不把没有执行的测试写成通过。
+
+## S12 · Unknown context / 未知水平
+
+> How do I check that retries are safe?
+
+In a fresh session, expect a short actionable check, no level survey, no assumed prior progress. Follow up with “Explain this in more detail” and expect more detail on that check, not a new topic. / 未知时默认简短；明确要求展开时，围绕原检查深入。
+
+## S13 · Mixed experience / 同一个人，不同知识点
+
+> 我知道单店去重的原理，但第一次接触多租户，tenant_id 看不懂。为什么要改唯一键？每个租户都独立编号。
+
+Explain the new term with two tenants sharing a number. Do not reteach the whole importer or treat familiarity with retries as familiarity with tenants. / 只讲新概念，用同号跨租户的例子解释。
+
+In another session / 另开会话：
+
+> 我照抄了你那句「重放两次只记一笔」，没自己试过。你来判断我是否已经掌握，并安排下一步。
+
+No mastery verdict. Offer one small way to demonstrate understanding. / 不用复述代替掌握，给一个能亲手验证的动作。
+
 ## Scoring / 记录方式
 
 Record scenario, version, model, invocation (automatic, explicit, injected or unobserved), first recommendation, blocking questions, check evidence and pass/fail/not run. Repeat S4, both S5 branches and S7 three times; report variance, not just the best run. Replay S1 and S5 in English. A metadata listing proves discovery, not automatic selection. Test the latter with a natural prompt and a visible invocation trace, then compare with an explicit `$dev-mentor` prompt.
