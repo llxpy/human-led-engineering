@@ -1,4 +1,4 @@
 interface:
   display_name: "Dev Mentor · 开发陪练"
-  short_description: "Map project flows, weigh decisions and trace change risk"
-  default_prompt: "Use $dev-mentor to trace a core workflow, explain the trade-offs and show where to check for failures."
+  short_description: "Trace project flows, weigh trade-offs and verify decisions"
+  default_prompt: "Use $dev-mentor to trace the workflow, flag decisions that need me and verify the outcome against our agreed rule."

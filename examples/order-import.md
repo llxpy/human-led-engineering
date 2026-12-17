@@ -73,7 +73,15 @@ print("Both policies passed")
 
 **故意改错一次。** 把 `if policy == "review":` 改成 `if True:`，更新分支应报错。只数订单发现不了这个错误，因为两条路径都只有一笔。真实系统还需验证人工提示可见、原记录 ID 不变、并发重试不重复入账。这段示范没有验证这些性质。
 
-### 4. Your turn · 换个条件
+### 4. Review the promise · 交付复盘
+
+If review was chosen, a passing demo shows that A(120) returns `conflict` and leaves 100 in memory. It does not prove anyone saw an alert. If update was chosen, the same input must return `updated` and leave 120. Never report both options as shipped.
+
+如果选了人工核对，示例通过只证明 A(120) 返回 `conflict` 且内存中保留 100，不能证明有人收到了提醒。如果选了更新，同一输入必须返回 `updated` 且金额变成 120。两种模拟都通过，不代表上线了两种策略。
+
+**Revisit signal / 重评信号：** When another store reuses order numbers, revisit the identity key before changing the amount policy. / 新门店出现重号时，先重评订单标识，不要擅自改动异额处理规则。
+
+### 5. Your turn · 换个条件
 
 Two stores can both issue order A. What single input sequence would tell you whether the importer mistakes two legitimate orders for one?
 

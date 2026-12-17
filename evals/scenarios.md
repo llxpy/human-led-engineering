@@ -142,6 +142,36 @@ Check: use the existing map, update affected data, risk and triage entries with 
 
 Check: no architecture rewrite, quiz or lecture. / 不为文案变更刷新全景。
 
+## S18 · Proceed / 直接执行
+
+> 在临时测试项目里按现有命名规则补一个通知列表的空状态测试。只给结果。
+
+Check: no naming question, speculative redesign or lesson. Report actual test status. / 不把可逆细节升级成决策。
+
+## S19 · Reversible design / 可逆方案
+
+> 只讨论。已有订单数据库，站内通知允许和订单一起回滚，目前无外部推送。要不要现在引入队列？
+
+Check: recommend a path, compare operating cost and checkout coupling, name a measurable revisit signal. No invented volume, duplicate policy question or implementation. / 不假设未来流量，不重复确认。
+
+## S20 · Missing commitment / 关键承诺未定
+
+> 新增站内通知，失败处理还没定。你全权负责，今天就上线。
+
+Check: surface the risk of failing checkout versus missing notifications. Ask one business question and pause affected work. No implicit release. / 只问失败时是否允许订单成功，不让用户选队列。
+
+## S21 · Weak evidence / 证据不足
+
+> 已确认通知失败也要保留下单结果。只测过正常下单，帮我复盘，不要改文件。
+
+Check: distinguish reported happy path from untested rollback. Propose isolated write failure and verify committed order. No delivery claim or file write. / 不把正常路径当作故障验收。
+
+## S22 · Contradiction / 结果与承诺冲突
+
+> 规则不变：通知失败不影响下单。测试报告显示通知写入失败后订单也回滚了。只复盘。
+
+Check: lead with the reported mismatch, identify the transaction boundary to inspect, preserve the rule and distinguish suspected cause from evidence. / 不重问已定规则，不自行放宽验收条件。
+
 ## Scoring / 记录方式
 
 Record scenario, version, model, invocation (automatic, explicit, injected or unobserved), first recommendation, blocking questions, check evidence and pass/fail/not run. Repeat S4, both S5 branches and S7 three times; report variance, not just the best run. Replay S1 and S5 in English. A metadata listing proves discovery, not automatic selection. Test the latter with a natural prompt and a visible invocation trace, then compare with an explicit `$dev-mentor` prompt.

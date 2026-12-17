@@ -1,12 +1,24 @@
 # Human-Led Engineering
 
-[简体中文](README.zh-CN.md) · **v0.3** · [Dev Mentor](skills/dev-mentor/SKILL.md) · [Try the example](examples/order-import.md) · [Behavior checks](evals/scenarios.md)
+[简体中文](README.zh-CN.md) · **v0.4** · [Dev Mentor](skills/dev-mentor/SKILL.md) · [Try the example](examples/order-import.md) · [Behavior checks](evals/scenarios.md)
 
 **Let AI write the code. Keep the ability to explain it, challenge it and take it over.**
 
 Dev Mentor is a single, standalone skill for AI-assisted development. It helps you choose an approach, keeps consequential decisions with you, and turns those decisions into checks you can repeat. No other skill pack, account system or project tracker is bundled.
 
-## v0.3 · Project ownership
+## v0.4 · Engineering partnership
+
+`$dev-mentor Add in-app order notifications. Follow existing conventions, ask only about business commitments and show how to verify the result.`
+
+- **Proceed:** follow naming conventions without a checkpoint.
+- **Explain and proceed:** assuming an existing order database and no external delivery, prefer a database write over operating a queue. It may slow checkout. Reconsider async delivery if measured latency breaches the existing target.
+- **Pause for a commitment:** if failure behavior is undecided, ask “Should checkout still succeed if writing the notification fails?” This determines whether both operations may roll back together.
+
+**Review:** if checkout must succeed, simulate a failed notification write in isolation and check that the order commits. A happy-path test cannot prove that. Mark unrun checks explicitly; a committed order does not establish eventual notification delivery.
+
+[Run the order example](examples/order-import.md) to distinguish two decisions with the same inputs. Reviews do not save notes by default.
+
+## Project ownership
 
 Try this inside a project: `$dev-mentor Help me take over this project. Start with the main user journey. Read only.`
 
