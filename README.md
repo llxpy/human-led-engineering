@@ -1,10 +1,26 @@
 # Human-Led Engineering
 
-[简体中文](README.zh-CN.md) · **v0.2** · [Dev Mentor](skills/dev-mentor/SKILL.md) · [Try the example](examples/order-import.md) · [Behavior checks](evals/scenarios.md)
+[简体中文](README.zh-CN.md) · **v0.3** · [Dev Mentor](skills/dev-mentor/SKILL.md) · [Try the example](examples/order-import.md) · [Behavior checks](evals/scenarios.md)
 
 **Let AI write the code. Keep the ability to explain it, challenge it and take it over.**
 
 Dev Mentor is a single, standalone skill for AI-assisted development. It helps you choose an approach, keeps consequential decisions with you, and turns those decisions into checks you can repeat. No other skill pack, account system or project tracker is bundled.
+
+## v0.3 · Project ownership
+
+Try this inside a project: `$dev-mentor Help me take over this project. Start with the main user journey. Read only.`
+
+The [project map](skills/dev-mentor/references/project-map.md) covers responsibilities, business flows, data ownership, decisions and discarded alternatives, change impact and incident triage. Missing evidence stays explicit.
+
+Routine handoffs cover only affected paths. For example, after moving payment processing off the request path (fictional):
+
+> **Path:** callback records event → worker updates order → detail page reads status.
+>
+> **Impact:** a recorded event does not mean the order changed. A paying customer may still see “pending.”
+>
+> **Check:** compare event and order by ID without writing. Missing event? Check receipt. Pending order with event? Check worker. Paid order? Check the read path. Do not charge again.
+
+Chat only by default. “Save the project map once” permits one write. For ongoing maintenance add “When using dev-mentor, maintain this project's map after workflow or architecture changes” to project instructions. Prefer the existing map, otherwise `docs/project-map.md`. Only affected sections change; human notes stay. Nothing runs in the background.
 
 ## What changes in a conversation?
 
@@ -86,11 +102,11 @@ Ask for more detail, a different example or just the result at any time. A title
 | --- | --- |
 | Starting a project or reconsidering a stack | One recommendation, the trade-off, the first experiment and what could change the choice. |
 | Fixing a bug or resolving a conflicting rule | A concrete failure case, one decision if needed, then a test or repeatable check. |
-| Handing over a project, however small | A short explanation, a check and one optional variation. Ask “quiz me” for one question at a time. |
+| Handing over a project, however small | Main path, impact and first diagnostic check. Ask “quiz me” for one question at a time. |
 | Editing a label or asking for just the result | No lesson. Material risks and unresolved decisions still matter. |
 
 Notes are opt-in; there is no automatic learning profile. These are instructions, not an access-control mechanism. A suggested check is not a passing test, and an offered exercise is not proof of learning.
 
-**Verified for this preview:** discovery in an isolated Codex home, the runnable example and scenario rehearsals with the skill instructions supplied. Live automatic selection and learning outcomes have not been measured.
+**Verified for this preview:** discovery in an isolated Codex home and the runnable example. Scenarios are manual checks, not a passing benchmark. Live automatic selection and learning outcomes have not been measured.
 
 **Release convention:** maintainers verify, commit once per version, then push and verify the remote in the same session. Retry a failed push without another commit. This does not grant the skill permission to publish user projects.
